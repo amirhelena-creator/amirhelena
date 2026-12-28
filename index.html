@@ -1,5 +1,3 @@
-HTML
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -7,16 +5,27 @@ HTML
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#17130f">
   <meta name="description" content="امیر هلنا؛ عرضه و معرفی جدیدترین مدل‌های لباس مجلسی زنانه با طراحی شیک و خاص.">
-  <title>امیر هلنا | دنیای لباس مجلسی</title>
+  <title>امیر هلنا | پخش لباس مجلسی</title>
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: Tahoma, Arial, sans-serif;
       background: #100e0c;
       color: #f8f1e7;
       line-height: 2;
     }
-    a { color: inherit; text-decoration: none; }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
     header {
       background: #17130f;
       border-bottom: 1px solid #aa8950;
@@ -27,9 +36,24 @@ HTML
       flex-wrap: wrap;
       gap: 12px;
     }
-    .logo { color: #d7b778; font-size: 25px; font-weight: bold; }
-    nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 14px; }
-    nav a:hover { color: #d7b778; }
+
+    .logo {
+      color: #d7b778;
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #d7b778;
+    }
+
     .hero {
       min-height: 440px;
       padding: 85px 20px;
@@ -39,8 +63,18 @@ HTML
       text-align: center;
       background: linear-gradient(135deg,#21180f,#100e0c 65%,#332416);
     }
-    .hero h1 { font-size: clamp(30px,5vw,48px); color: #e4c58c; margin-bottom: 18px; }
-    .hero p { font-size: 17px; color: #e1d5c4; }
+
+    .hero h1 {
+      font-size: clamp(30px,5vw,48px);
+      color: #e4c58c;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: #e1d5c4;
+    }
+
     .btn {
       display: inline-block;
       margin-top: 25px;
@@ -50,9 +84,29 @@ HTML
       border-radius: 5px;
       font-weight: bold;
     }
-    section { padding: 65px 7%; }
-    .heading { text-align: center; color: #d7b778; font-size: 28px; margin-bottom: 35px; }
-    .intro { max-width: 760px; text-align: center; margin: auto; color: #d5c8b7; }
+
+    .btn:hover {
+      background: #e0c18a;
+    }
+
+    section {
+      padding: 65px 7%;
+    }
+
+    .heading {
+      text-align: center;
+      color: #d7b778;
+      font-size: 28px;
+      margin-bottom: 35px;
+    }
+
+    .intro {
+      max-width: 760px;
+      text-align: center;
+      margin: auto;
+      color: #d5c8b7;
+    }
+
     .models {
       display: grid;
       grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
@@ -60,6 +114,7 @@ HTML
       max-width: 1000px;
       margin: auto;
     }
+
     .model {
       background: #1d1915;
       border: 1px solid #59462e;
@@ -67,24 +122,30 @@ HTML
       padding: 28px 20px;
       text-align: center;
     }
-    .model h3 { color: #e0c18a; font-size: 23px; margin-bottom: 10px; }
-    .model p { color: #d5c8b7; font-size: 14px; }
-    .colors { color: #d7b778 !important; margin-top: 12px; }
-    #contact { text-align: center; background: #19140f; }
-    footer {
-      text-align: center;
-      padding: 22px;
-      color: #bcae9c;
-      border-top: 1px solid #493923;
-      font-size: 13px;
+
+    .model h3 {
+      color: #e0c18a;
+      font-size: 23px;
+      margin-bottom: 10px;
     }
-    @media(max-width:600px) {
-      header { justify-content: center; }
-      nav { justify-content: center; gap: 13px; }
-      section { padding: 48px 6%; }
-      .hero { min-height: 360px; }
+
+    .model p {
+      color: #d5c8b7;
+      font-size: 14px;
     }
-  </style>    .hero { min-height: 360px; }
+
+    .colors {
+      color: #d7b778 !important;
+      margin-top: 12px;
+    }
+
+    .model summary {
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .model summary::-webkit-details-marker {
+      display: none;
     }
 
     .gallery {
@@ -100,122 +161,142 @@ HTML
       margin: 15px auto;
       display: block;
     }
+
+    #about {
+      background: #14110e;
+    }
+
+    #contact {
+      text-align: center;
+      background: #19140f;
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px;
+      color: #bcae9c;
+      border-top: 1px solid #493923;
+      font-size: 13px;
+    }
+
+    @media(max-width:600px) {
+      header {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 13px;
+      }
+
+      section {
+        padding: 48px 6%;
+      }
+
+      .hero {
+        min-height: 360px;
+      }
+    }
   </style>
-</head>: block;
-}
-
-
-
 </head>
+
 <body>
 
-<header>
-  <div class="logo">امیر هلنا</div>
-  <nav>
-    <a href="#home">خانه</a>
-    <a href="#models">مدل‌ها</a>
-    <a href="#about">درباره ما</a>
-    <a href="#contact">ارتباط با ما</a>
-  </nav>
-</header>
+  <header>
+    <div class="logo">امیر هلنا</div>
 
-<main>
+    <nav>
+      <a href="#home">خانه</a>
+      <a href="#models">مدل‌ها</a>
+      <a href="#about">درباره ما</a>
+      <a href="#contact">ارتباط با ما</a>
+    </nav>
+  </header>
+
   <section class="hero" id="home">
     <div>
       <h1>به دنیای شیک امیر هلنا خوش آمدید</h1>
       <p>زیبایی، ظرافت و شکوه در انتخاب لباس مجلسی</p>
-      <a class="btn" href="#models">مشاهده مدل‌ها</a>
+      <a href="#models" class="btn">مشاهده مدل‌ها</a>
     </div>
   </section>
 
   <section id="models">
-    <h2 class="heading">کلکسیون لباس‌های مجلسی</h2>
+    <h2 class="heading">جدیدترین مدل‌های لباس مجلسی</h2>
+
     <div class="models">
 
+      <details class="model">
+        <summary>
+          <h3>لیانا</h3>
+          <p>ظرافت و زیبایی در طراحی یک لباس خاص</p>
+          <p class="colors">برای مشاهده گالری رنگ‌های لیانا کلیک کنید</p>
+        </summary>
 
+        <div class="gallery">
+          <h3>گالری رنگ‌های لیانا</h3>
 
-  <details class="model">
-    <summary>
-      <h3>مدل لیانا</h3>
-      <p>ظرافت و زیبایی در طراحی یک لباس خاص</p>
-      <p class="colors">رنگ‌بندی متنوع</p>
-    </summary>
+          <p class="colors">
+            نسکافه‌ای | سرمه‌ای | زرشکی | استخوانی | مشکی | پنککی | آبی یخی
+          </p>
 
-    <div class="gallery">
-      <p>گالری رنگ‌های لیانا</p>
+          <img
+            src="images/copilot_image_1798367491127.png"
+            alt="لباس مجلسی لیانا ۱">
 
-      <img src="images/copilot_image_1798367491127.png"
-           alt="لباس مجلسی لیانا ۱">
+          <img
+            src="images/e2fc1d02-0f01-4ce6-b180-f1bf96d47397%20(2).jpg"
+            alt="لباس مجلسی لیانا ۲">
 
-      <img src="images/e2fc1d02-0f01-4ce6-b180-f1bf96d47397%20(2).jpg"
-           alt="لباس مجلسی لیانا ۲">
+          <img
+            src="images/file_000000002ce481f99a85a98f4853937c.png"
+            alt="لباس مجلسی لیانا ۳">
 
-      <img src="images/file_000000002ce481f99a85a98f4853937c.png"
-           alt="لباس مجلسی لیانا ۳">
+          <img
+            src="images/file_00000000921881f5aa7637f4c54471e6.png"
+            alt="لباس مجلسی لیانا ۴">
 
-      <img src="images/file_00000000921881f5aa7637f4c54471e6.png"
-           alt="لباس مجلسی لیانا ۴">
+          <img
+            src="images/file_00000000c80081f69b6eb425ded5b333.png"
+            alt="لباس مجلسی لیانا ۵">
+        </div>
+      </details>
 
-      <img src="images/file_00000000c80081f69b6eb425ded5b333.png"
-     alt="لباس مجلسی لیانا ۵">
-
-      <p class="colors">
-        نسکافه‌ای | سرمه‌ای | زرشکی | استخوانی | مشکی | پنککی | آبی یخی
-      </p>
-    </div>
-  </details>
-
-
-  <details class="model">
-    <summary>
-      <h3>مدل دلانا</h3>
-      <p>انتخابی شیک و چشم‌نواز برای مجالس</p>
-      <p class="colors">رنگ‌بندی متنوع</p>
-    </summary>
-    <div class="gallery">
-      <p>گالری رنگ‌های دلانا</p>
-    </div>
-  </details>
-
-
+      <div class="model">
+        <h3>دلانا</h3>
+        <p>انتخابی شیک و چشم‌نواز برای مجالس</p>
+      </div>
 
     </div>
   </section>
 
   <section id="about">
     <h2 class="heading">درباره امیر هلنا</h2>
+
     <p class="intro">
-      امیر هلنا با هدف معرفی و عرضه جدیدترین مدل‌های لباس مجلسی،
-      همراه شماست تا انتخابی زیبا و متفاوت داشته باشید.
-      برای مشاهده مدل‌ها و دریافت اطلاعات رنگ‌بندی و سایزبندی با ما در ارتباط باشید.
+      امیر هلنا با هدف معرفی و عرضه جدیدترین مدل‌های لباس مجلسی زنانه،
+      تلاش می‌کند مجموعه‌ای از طرح‌های شیک، خاص و چشم‌نواز را به شما ارائه دهد.
+      همراه ما باشید تا زیبایی و ظرافت را در انتخاب لباس تجربه کنید.
     </p>
-    <div style="text-align:center;">
-      <a class="btn"
-         href="https://wa.me/989196803080"
-         target="_blank"
-         rel="noopener">
-        ارتباط از طریق واتساپ
-      </a>
-    </div>
   </section>
 
   <section id="contact">
-    <h2 class="heading">ارتباط با امیر هلنا</h2>
-    <p>برای دریافت اطلاعات مدل‌ها، رنگ‌بندی و سفارش با ما تماس بگیرید.</p>
-    <a class="btn"
-       href="https://wa.me/989196803080"
-       target="_blank"
-       rel="noopener">
-      ارتباط با واتساپ تجاری
+    <h2 class="heading">ارتباط با ما</h2>
+
+    <p>برای دریافت اطلاعات مدل‌ها و سفارش عمده با ما در ارتباط باشید.</p>
+
+    <a
+      href="https://wa.me/989196803080"
+      class="btn"
+      target="_blank"
+      rel="noopener">
+      ارتباط از طریق واتساپ
     </a>
   </section>
 
-
-</main>
-
-<footer>
-  © امیر هلنا | تمامی حقوق محفوظ است
-</footer>
+  <footer>
+    امیر هلنا | عرضه و پخش لباس مجلسی زنانه
+  </footer>
 
 </body>
 </html>
