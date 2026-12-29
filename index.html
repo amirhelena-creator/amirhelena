@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -12,6 +13,10 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -119,7 +124,7 @@
       background: #1d1915;
       border: 1px solid #59462e;
       border-radius: 10px;
-      padding: 28px 20px;
+      padding: 18px;
       text-align: center;
     }
 
@@ -139,27 +144,136 @@
       margin-top: 12px;
     }
 
-    .model summary {
-      cursor: pointer;
-      list-style: none;
-    }
+    /* جلد آلبوم */
 
-    .model summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .gallery {
-      margin-top: 20px;
-    }
-
-    .gallery img {
+    .album-cover {
+      display: block;
       width: 100%;
-      max-width: 350px;
+      max-width: 340px;
+      margin: 15px auto;
+      padding: 0;
+      border: 1px solid #aa8950;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #100e0c;
+      cursor: pointer;
+    }
+
+    .album-cover img {
+      display: block;
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .album-cover:hover {
+      border-color: #e4c58c;
+    }
+
+    .album-label {
+      display: block;
+      color: #e0c18a;
+      padding: 12px;
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    /* نمایشگر تمام صفحه عکس ها */
+
+    .photo-viewer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      background: #080706;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .photo-viewer.active {
+      display: flex;
+    }
+
+    .viewer-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 8px 12px;
+      color: #e4c58c;
+      flex-shrink: 0;
+    }
+
+    .viewer-title {
+      font-size: 16px;
+    }
+
+    .close-viewer {
+      background: #30271e;
+      color: #fff;
+      border: 1px solid #aa8950;
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    .photo-stage {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      touch-action: pan-y;
+    }
+
+    .photo-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
       height: auto;
       object-fit: contain;
-      border-radius: 10px;
-      margin: 15px auto;
       display: block;
+      border-radius: 3px;
+    }
+
+    .viewer-bottom {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 25px;
+      padding: 14px 5px;
+      flex-shrink: 0;
+    }
+
+    .viewer-btn {
+      background: #30271e;
+      color: #e4c58c;
+      border: 1px solid #aa8950;
+      border-radius: 7px;
+      padding: 8px 17px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .viewer-btn:disabled {
+      opacity: 0.35;
+    }
+
+    .photo-count {
+      color: #e4c58c;
+      font-size: 14px;
+      direction: ltr;
     }
 
     #about {
@@ -196,6 +310,27 @@
       .hero {
         min-height: 360px;
       }
+
+      .models {
+        grid-template-columns: 1fr;
+      }
+
+      .album-cover {
+        max-width: 100%;
+      }
+
+      .album-cover img {
+        height: 360px;
+      }
+
+      .photo-viewer {
+        padding: 7px;
+      }
+
+      .photo-stage img {
+        max-width: 100%;
+        max-height: 100%;
+      }
     }
   </style>
 </head>
@@ -222,55 +357,120 @@
   </section>
 
   <section id="models">
+
     <h2 class="heading">جدیدترین مدل‌های لباس مجلسی</h2>
 
     <div class="models">
 
-      <details class="model">
-        <summary>
-          <h3>لیانا</h3>
-          <p>ظرافت و زیبایی در طراحی یک لباس خاص</p>
-          <p class="colors">برای مشاهده گالری رنگ‌های لیانا کلیک کنید</p>
-        </summary>
+      <!-- آلبوم لیانا -->
 
-        <div class="gallery">
-          <h3>گالری رنگ‌های لیانا</h3>
+      <div class="model">
 
-          <p class="colors">
-            نسکافه‌ای | سرمه‌ای | زرشکی | استخوانی | مشکی | پنککی | آبی یخی
-          </p>
+        <button
+          class="album-cover"
+          type="button"
+          onclick="openGallery()"
+          aria-label="باز کردن گالری لیانا">
 
           <img
             src="images/copilot_image_1798367491127.png"
-            alt="لباس مجلسی لیانا ۱">
+            alt="جلد آلبوم لباس مجلسی لیانا">
 
-          <img
-            src="images/e2fc1d02-0f01-4ce6-b180-f1bf96d47397%20(2).jpg"
-            alt="لباس مجلسی لیانا ۲">
+          <span class="album-label">
+            گالری رنگ‌های لیانا
+          </span>
 
-          <img
-            src="images/file_000000002ce481f99a85a98f4853937c.png"
-            alt="لباس مجلسی لیانا ۳">
+        </button>
 
-          <img
-            src="images/file_00000000921881f5aa7637f4c54471e6.png"
-            alt="لباس مجلسی لیانا ۴">
+        <h3>لیانا</h3>
 
-          <img
-            src="images/file_00000000c80081f69b6eb425ded5b333.png"
-            alt="لباس مجلسی لیانا ۵">
-        </div>
-      </details>
+        <p>ظرافت و زیبایی در طراحی یک لباس خاص</p>
+
+        <p class="colors">
+          نسکافه‌ای | سرمه‌ای | زرشکی | استخوانی |
+          مشکی | پنککی | آبی یخی
+        </p>
+
+        <p>برای مشاهده تصاویر، روی عکس آلبوم کلیک کنید.</p>
+
+      </div>
+
+      <!-- مدل دلانا -->
 
       <div class="model">
+
         <h3>دلانا</h3>
+
         <p>انتخابی شیک و چشم‌نواز برای مجالس</p>
+
       </div>
 
     </div>
+
   </section>
 
+  <!-- نمایشگر عکس های لیانا -->
+
+  <div
+    class="photo-viewer"
+    id="photoViewer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="گالری تصاویر لیانا">
+
+    <div class="viewer-top">
+
+      <span class="viewer-title">
+        گالری لباس مجلسی لیانا
+      </span>
+
+      <button
+        class="close-viewer"
+        type="button"
+        onclick="closeGallery()"
+        aria-label="بستن گالری">
+        ×
+      </button>
+
+    </div>
+
+    <div class="photo-stage" id="photoStage">
+
+      <img
+        id="galleryImage"
+        src="images/copilot_image_1798367491127.png"
+        alt="تصویر لباس مجلسی لیانا">
+
+    </div>
+
+    <div class="viewer-bottom">
+
+      <button
+        class="viewer-btn"
+        id="prevButton"
+        type="button"
+        onclick="changePhoto(-1)">
+        عکس قبلی
+      </button>
+
+      <span class="photo-count" id="photoCount">
+        1 / 5
+      </span>
+
+      <button
+        class="viewer-btn"
+        id="nextButton"
+        type="button"
+        onclick="changePhoto(1)">
+        عکس بعدی
+      </button>
+
+    </div>
+
+  </div>
+
   <section id="about">
+
     <h2 class="heading">درباره امیر هلنا</h2>
 
     <p class="intro">
@@ -278,12 +478,16 @@
       تلاش می‌کند مجموعه‌ای از طرح‌های شیک، خاص و چشم‌نواز را به شما ارائه دهد.
       همراه ما باشید تا زیبایی و ظرافت را در انتخاب لباس تجربه کنید.
     </p>
+
   </section>
 
   <section id="contact">
+
     <h2 class="heading">ارتباط با ما</h2>
 
-    <p>برای دریافت اطلاعات مدل‌ها و سفارش عمده با ما در ارتباط باشید.</p>
+    <p>
+      برای دریافت اطلاعات مدل‌ها و سفارش عمده با ما در ارتباط باشید.
+    </p>
 
     <a
       href="https://wa.me/989196803080"
@@ -292,11 +496,136 @@
       rel="noopener">
       ارتباط از طریق واتساپ
     </a>
+
   </section>
 
   <footer>
     امیر هلنا | عرضه و پخش لباس مجلسی زنانه
   </footer>
+
+  <script>
+
+    const galleryPhotos = [
+
+      "images/copilot_image_1798367491127.png",
+
+      "images/e2fc1d02-0f01-4ce6-b180-f1bf96d47397%20(2).jpg",
+
+      "images/file_000000002ce481f99a85a98f4853937c.png",
+
+      "images/file_00000000921881f5aa7637f4c54471e6.png",
+
+      "images/file_00000000c80081f69b6eb425ded5b333.png"
+
+    ];
+
+    let currentPhoto = 0;
+
+    const viewer = document.getElementById("photoViewer");
+    const galleryImage = document.getElementById("galleryImage");
+    const photoCount = document.getElementById("photoCount");
+    const prevButton = document.getElementById("prevButton");
+    const nextButton = document.getElementById("nextButton");
+
+    function showPhoto() {
+
+      galleryImage.src = galleryPhotos[currentPhoto];
+
+      photoCount.textContent =
+        (currentPhoto + 1) + " / " + galleryPhotos.length;
+
+      prevButton.disabled = currentPhoto === 0;
+
+      nextButton.disabled =
+        currentPhoto === galleryPhotos.length - 1;
+
+    }
+
+    function openGallery() {
+
+      currentPhoto = 0;
+
+      showPhoto();
+
+      viewer.classList.add("active");
+
+      document.body.style.overflow = "hidden";
+
+    }
+
+    function closeGallery() {
+
+      viewer.classList.remove("active");
+
+      document.body.style.overflow = "";
+
+    }
+
+    function changePhoto(direction) {
+
+      const next = currentPhoto + direction;
+
+      if (next < 0 || next >= galleryPhotos.length) {
+        return;
+      }
+
+      currentPhoto = next;
+
+      showPhoto();
+
+    }
+
+    document.addEventListener("keydown", function(event) {
+
+      if (!viewer.classList.contains("active")) {
+        return;
+      }
+
+      if (event.key === "Escape") {
+        closeGallery();
+      }
+
+      if (event.key === "ArrowLeft") {
+        changePhoto(1);
+      }
+
+      if (event.key === "ArrowRight") {
+        changePhoto(-1);
+      }
+
+    });
+
+    /* ورق زدن عکس ها با کشیدن انگشت */
+
+    const photoStage = document.getElementById("photoStage");
+
+    let touchStartX = 0;
+
+    photoStage.addEventListener("touchstart", function(event) {
+
+      touchStartX = event.changedTouches[0].screenX;
+
+    }, { passive: true });
+
+    photoStage.addEventListener("touchend", function(event) {
+
+      const touchEndX = event.changedTouches[0].screenX;
+
+      const difference = touchEndX - touchStartX;
+
+      if (Math.abs(difference) < 45) {
+        return;
+      }
+
+      if (difference < 0) {
+        changePhoto(1);
+      } else {
+        changePhoto(-1);
+      }
+
+    }, { passive: true });
+
+  </script>
 
 </body>
 </html>
