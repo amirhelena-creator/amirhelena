@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -7,112 +6,33 @@
 <meta name="theme-color" content="#17130f">
 <meta name="description" content="امیر هلنا؛ معرفی و پخش عمده جدیدترین مدل‌های لباس مجلسی زنانه.">
 <title>امیر هلنا | پخش لباس مجلسی</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
-font-family:Tahoma,Arial,sans-serif;
-background:#100e0c;color:#f8f1e7;line-height:2
-}
+body{font-family:Tahoma,Arial,sans-serif;background:#100e0c;color:#f8f1e7;line-height:2}
 a{color:inherit;text-decoration:none}
-header{
-background:#17130f;border-bottom:1px solid #aa8950;
-padding:16px 6%;display:flex;align-items:center;
-justify-content:space-between;flex-wrap:wrap;gap:12px
-}
+header{background:#17130f;border-bottom:1px solid #aa8950;padding:16px 6%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .logo{color:#d7b778;font-size:25px;font-weight:bold}
 nav{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}
 nav a:hover{color:#d7b778}
-.hero{
-min-height:400px;padding:80px 20px;
-display:flex;align-items:center;justify-content:center;
-text-align:center;
-background:linear-gradient(135deg,#21180f,#100e0c 65%,#332416)
-}
+.hero{min-height:400px;padding:80px 20px;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,#21180f,#100e0c 65%,#332416)}
 .hero h1{font-size:clamp(28px,5vw,46px);color:#e4c58c;margin-bottom:18px}
 .hero p{font-size:17px;color:#e1d5c4}
-.btn{
-display:inline-block;margin-top:25px;background:#c4a269;
-color:#17130f;padding:10px 28px;border-radius:5px;font-weight:bold
-}
+.btn{display:inline-block;margin-top:25px;background:#c4a269;color:#17130f;padding:10px 28px;border-radius:5px;font-weight:bold}
 section{padding:60px 7%}
 .heading{text-align:center;color:#d7b778;font-size:27px;margin-bottom:35px}
-.models{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-gap:22px;max-width:1100px;margin:auto
-}
-.model{
-background:#1d1915;border:1px solid #59462e;
-border-radius:10px;padding:15px;text-align:center;
-overflow:hidden
-}
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;max-width:1100px;margin:auto}
+.model{background:#1d1915;border:1px solid #59462e;border-radius:10px;padding:15px;text-align:center;overflow:hidden}
 .model h3{color:#e0c18a;font-size:23px;margin:12px 0 5px}
 .model p{color:#d5c8b7;font-size:14px}
-.album-cover{
-display:block;width:100%;margin:0 auto;
-padding:0;border:1px solid #aa8950;border-radius:8px;
-overflow:hidden;background:#100e0c
-}
-.album-cover img{
-display:block;width:100%;height:340px;
-object-fit:cover;object-position:center
-}
-.album-label{
-display:block;color:#e0c18a;padding:10px;
-font-size:16px;font-weight:bold
-}
+.album-cover{display:block;width:100%;padding:0;border:1px solid #aa8950;border-radius:8px;overflow:hidden;background:#100e0c}
+.album-cover img{display:block;width:100%;height:340px;object-fit:cover;object-position:center}
+.album-label{display:block;color:#e0c18a;padding:10px;font-size:16px;font-weight:bold}
 .colors{color:#d7b778!important;margin-top:12px}
-.coming{
-display:inline-block;margin-top:15px;
-padding:5px 14px;border:1px solid #806a47;
-border-radius:5px;color:#d7b778;font-size:12px
-}
 #about{background:#14110e}
 .intro{max-width:760px;text-align:center;margin:auto;color:#d5c8b7}
 #contact{text-align:center;background:#19140f}
-footer{
-text-align:center;padding:22px;color:#bcae9c;
-border-top:1px solid #493923;font-size:13px
-}
-
-/* نمایشگر گالری */
-
-.photo-viewer{
-display:none;position:fixed;inset:0;z-index:99999;
-width:100%;height:100%;height:100dvh;
-background:#080706;flex-direction:column;
-align-items:center;justify-content:center;padding:12px
-}
-.photo-viewer.active{display:flex}
-.viewer-top{
-width:100%;display:flex;justify-content:space-between;
-align-items:center;padding:5px 8px 12px;color:#e4c58c
-}
-.close-viewer{
-background:#30271e;color:white;border:1px solid #aa8950;
-border-radius:50%;width:42px;height:42px;font-size:25px
-}
-.photo-stage{
-flex:1;min-height:0;width:100%;display:flex;
-justify-content:center;align-items:center;touch-action:pan-y
-}
-.photo-stage img{
-max-width:100%;max-height:100%;width:auto;height:auto;
-object-fit:contain;display:block
-}
-.viewer-bottom{
-width:100%;display:flex;align-items:center;
-justify-content:center;gap:25px;padding:14px 5px
-}
-.viewer-btn{
-background:#30271e;color:#e4c58c;
-border:1px solid #aa8950;border-radius:7px;
-padding:8px 17px;font-size:15px
-}
-.viewer-btn:disabled{opacity:.35}
-.photo-count{color:#e4c58c;direction:ltr}
-
+footer{text-align:center;padding:22px;color:#bcae9c;border-top:1px solid #493923;font-size:13px}
 @media(max-width:600px){
 header{justify-content:center}
 nav{justify-content:center;gap:13px}
@@ -120,13 +40,10 @@ section{padding:45px 6%}
 .hero{min-height:350px}
 .models{grid-template-columns:1fr}
 .album-cover img{height:360px}
-.photo-viewer{padding:7px}
 }
 </style>
 </head>
-
 <body>
-
 <header>
 <div class="logo">امیر هلنا</div>
 <nav>
@@ -147,186 +64,96 @@ section{padding:45px 6%}
 
 <section id="models">
 <h2 class="heading">جدیدترین مدل‌های لباس مجلسی</h2>
-
 <div class="models">
 
-<!-- لیانا -->
 <div class="model">
-<button class="album-cover" type="button" onclick="openGallery()">
-<img src="images/Liana-cover.png" alt="کاور لباس مجلسی لیانا">
-<span class="album-label">گالری رنگ‌های لیانا</span>
-</button>
+<a class="album-cover" href="gallery.html?model=liana">
+<img src="images/LIANA-IMAGE/copilot_image_1798367491127.png" alt="لباس مجلسی لیانا">
+<span class="album-label">مشاهده گالری لیانا</span>
+</a>
 <h3>لیانا</h3>
 <p>ظرافت و زیبایی در طراحی یک لباس خاص</p>
-<p class="colors">
-نسکافه‌ای | سرمه‌ای | زرشکی | استخوانی |
-مشکی | پنککی | آبی یخی
-</p>
+<p class="colors">نسکافه‌ای | سرمه‌ای | زرشکی | استخوانی | مشکی | پنککی | آبی یخی</p>
 </div>
 
-<!-- دلانا -->
 <div class="model">
-<div class="album-cover">
-<img src="images/delana-cover.jpg" alt="کاور لباس مجلسی دلانا">
-<span class="album-label">گالری رنگ‌های دلانا</span>
-</div>
+<a class="album-cover" href="gallery.html?model=delana">
+<img src="images/DELANA-IMAGES/IMG_20261007_145622.JPG" alt="لباس مجلسی دلانا">
+<span class="album-label">مشاهده گالری دلانا</span>
+</a>
 <h3>دلانا</h3>
 <p>انتخابی شیک و چشم‌نواز برای مجالس</p>
-<span class="coming">گالری در حال آماده‌سازی</span>
 </div>
 
-<!-- آوا -->
 <div class="model">
-<div class="album-cover">
-<img src="images/Ava-cover.png" alt="کاور لباس مجلسی آوا">
-<span class="album-label">گالری رنگ‌های آوا</span>
+<a class="album-cover" href="gallery.html?model=avid">
+<img src="images/AVID-IMAGE/IMG_20261017_182637%20(4).jpg" alt="لباس مجلسی آوید">
+<span class="album-label">مشاهده گالری آوید</span>
+</a>
+<h3>آوید</h3>
+<p>طراحی خاص و چشم‌نواز</p>
 </div>
+
+<div class="model">
+<a class="album-cover" href="gallery.html?model=delvin">
+<img src="images/DELVIN-IMAGE/IMG_20260809_161447.jpg" alt="لباس مجلسی دلوین">
+<span class="album-label">مشاهده گالری دلوین</span>
+</a>
+<h3>دلوین</h3>
+<p>انتخابی شیک برای مجالس</p>
+</div>
+
+<div class="model">
+<a class="album-cover" href="gallery.html?model=yas">
+<img src="images/YAS-IMAGE/image_1770024237284(1).jpeg" alt="لباس مجلسی یاس">
+<span class="album-label">مشاهده گالری یاس</span>
+</a>
+<h3>یاس</h3>
+<p>زیبایی و ظرافت در یک انتخاب خاص</p>
+</div>
+
+<div class="model">
+<a class="album-cover" href="gallery.html?model=ava">
+<img src="images/AVA-IMAGES/IMG_20261230_160423.jpg" alt="لباس مجلسی آوا">
+<span class="album-label">مشاهده گالری آوا</span>
+</a>
 <h3>آوا</h3>
 <p>زیبایی و ظرافت در انتخابی خاص</p>
-<span class="coming">گالری در حال آماده‌سازی</span>
 </div>
 
-<!-- هانا -->
 <div class="model">
-<div class="album-cover">
-<img src="images/Hana-cover.png" alt="کاور لباس مجلسی هانا">
-<span class="album-label">گالری رنگ‌های هانا</span>
-</div>
+<a class="album-cover" href="gallery.html?model=hana">
+<img src="images/HANA-IMAGES/IMG_20261007_184217.jpg" alt="لباس مجلسی هانا">
+<span class="album-label">مشاهده گالری هانا</span>
+</a>
 <h3>هانا</h3>
 <p>طراحی شیک و چشم‌نواز</p>
-<span class="coming">گالری در حال آماده‌سازی</span>
 </div>
 
-<!-- ساینا -->
 <div class="model">
-<div class="album-cover">
-<img src="images/Sayna-cover.jpg" alt="کاور لباس مجلسی ساینا">
-<span class="album-label">گالری رنگ‌های ساینا</span>
-</div>
-<h3>ساینا</h3>
-<p>انتخابی زیبا برای مجالس خاص</p>
-<span class="coming">گالری در حال آماده‌سازی</span>
-</div>
-
-<!-- تارا -->
-<div class="model">
-<div class="album-cover">
-<img src="images/Tara-cover.jpg" alt="کاور لباس مجلسی تارا">
-<span class="album-label">گالری رنگ‌های تارا</span>
-</div>
+<a class="album-cover" href="gallery.html?model=tara">
+<img src="images/TARA-IMAGE/IMG_20261017_160209.jpg" alt="لباس مجلسی تارا">
+<span class="album-label">مشاهده گالری تارا</span>
+</a>
 <h3>تارا</h3>
 <p>ظرافت و جذابیت در طراحی</p>
-<span class="coming">گالری در حال آماده‌سازی</span>
+<p class="colors">آبی | مشکی</p>
 </div>
 
 </div>
 </section>
 
-<!-- گالری لیانا -->
-
-<div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true">
-
-<div class="viewer-top">
-<span>گالری لباس مجلسی لیانا</span>
-<button class="close-viewer" onclick="closeGallery()">×</button>
-</div>
-
-<div class="photo-stage" id="photoStage">
-<img id="galleryImage" src="images/copilot_image_1798367491127.png" alt="لباس مجلسی لیانا">
-</div>
-
-<div class="viewer-bottom">
-<button class="viewer-btn" id="prevButton" onclick="changePhoto(-1)">عکس قبلی</button>
-<span class="photo-count" id="photoCount">1 / 5</span>
-<button class="viewer-btn" id="nextButton" onclick="changePhoto(1)">عکس بعدی</button>
-</div>
-
-</div>
-
 <section id="about">
 <h2 class="heading">درباره امیر هلنا</h2>
-<p class="intro">
-امیر هلنا با هدف معرفی و عرضه جدیدترین مدل‌های لباس مجلسی زنانه،
-مجموعه‌ای از طرح‌های شیک، خاص و چشم‌نواز را به شما ارائه می‌دهد.
-</p>
+<p class="intro">امیر هلنا با هدف معرفی و عرضه جدیدترین مدل‌های لباس مجلسی زنانه، مجموعه‌ای از طرح‌های شیک، خاص و چشم‌نواز را به شما ارائه می‌دهد.</p>
 </section>
 
 <section id="contact">
 <h2 class="heading">ارتباط با ما</h2>
 <p>برای دریافت اطلاعات مدل‌ها و سفارش عمده با ما در ارتباط باشید.</p>
-<a href="https://wa.me/989196803080" class="btn" target="_blank" rel="noopener">
-ارتباط از طریق واتساپ
-</a>
+<a href="https://wa.me/989196803080" class="btn" target="_blank" rel="noopener">ارتباط از طریق واتساپ</a>
 </section>
 
-<footer>
-امیر هلنا | عرضه و پخش لباس مجلسی زنانه
-</footer>
-
-<script>
-const galleryPhotos=[
-"images/copilot_image_1798367491127.png",
-"images/e2fc1d02-0f01-4ce6-b180-f1bf96d47397%20(2).jpg",
-"images/file_000000002ce481f99a85a98f4853937c.png",
-"images/file_00000000921881f5aa7637f4c54471e6.png",
-"images/file_00000000c80081f69b6eb425ded5b333.png"
-];
-
-let currentPhoto=0;
-
-const viewer=document.getElementById("photoViewer");
-const galleryImage=document.getElementById("galleryImage");
-const photoCount=document.getElementById("photoCount");
-const prevButton=document.getElementById("prevButton");
-const nextButton=document.getElementById("nextButton");
-
-function showPhoto(){
-galleryImage.src=galleryPhotos[currentPhoto];
-photoCount.textContent=(currentPhoto+1)+" / "+galleryPhotos.length;
-prevButton.disabled=currentPhoto===0;
-nextButton.disabled=currentPhoto===galleryPhotos.length-1;
-}
-
-function openGallery(){
-currentPhoto=0;
-showPhoto();
-viewer.classList.add("active");
-document.body.style.overflow="hidden";
-}
-
-function closeGallery(){
-viewer.classList.remove("active");
-document.body.style.overflow="";
-}
-
-function changePhoto(direction){
-const next=currentPhoto+direction;
-if(next<0||next>=galleryPhotos.length)return;
-currentPhoto=next;
-showPhoto();
-}
-
-document.addEventListener("keydown",function(event){
-if(!viewer.classList.contains("active"))return;
-if(event.key==="Escape")closeGallery();
-if(event.key==="ArrowLeft")changePhoto(1);
-if(event.key==="ArrowRight")changePhoto(-1);
-});
-
-const photoStage=document.getElementById("photoStage");
-let touchStartX=0;
-
-photoStage.addEventListener("touchstart",function(event){
-touchStartX=event.changedTouches[0].screenX;
-},{passive:true});
-
-photoStage.addEventListener("touchend",function(event){
-const difference=event.changedTouches[0].screenX-touchStartX;
-if(Math.abs(difference)<45)return;
-if(difference<0)changePhoto(1);
-else changePhoto(-1);
-},{passive:true});
-</script>
-
+<footer>امیر هلنا | عرضه و پخش لباس مجلسی زنانه</footer>
 </body>
 </html>
