@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080706">
+<title>گالری مدل | امیر هلنا</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080706;color:#f8f1e7;font-family:Tahoma,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #aa8950;background:#17130f}
+h1{font-size:19px;color:#e4c58c;margin:0}
+.home{color:#e4c58c;border:1px solid #aa8950;border-radius:6px;padding:6px 12px;font-size:13px}
+.viewer{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;min-height:0}
+.stage{width:100%;height:calc(100dvh - 145px);display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.controls{display:flex;align-items:center;justify-content:center;gap:18px;padding:12px 4px}
+button{background:#30271e;color:#e4c58c;border:1px solid #aa8950;border-radius:7px;padding:9px 16px;font-family:inherit;font-size:14px}
+button:disabled{opacity:.35}
+.count{direction:ltr;color:#e4c58c;font-size:14px}
+.caption{text-align:center;color:#cbbda9;font-size:13px;margin:0 0 5px}
+.error{display:none;text-align:center;color:#e4c58c;padding:30px;line-height:2}
+@media(max-width:600px){h1{font-size:16px}.stage{height:calc(100dvh - 155px)}.controls{gap:10px}button{padding:8px 11px;font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<h1 id="galleryTitle">گالری امیر هلنا</h1>
+<a class="home" href="index.html#models">بازگشت به مدل‌ها</a>
+</header>
+<main class="viewer">
+<p class="caption" id="galleryCaption"></p>
+<div class="stage" id="photoStage">
+<img id="galleryImage" alt="تصویر لباس مجلسی">
+</div>
+<div class="controls">
+<button id="prevButton" type="button">عکس قبلی</button>
+<span class="count" id="photoCount">1 / 1</span>
+<button id="nextButton" type="button">عکس بعدی</button>
+</div>
+<p class="error" id="errorMessage">گالری این مدل پیدا نشد یا نام فایل‌ها با پوشه گیت‌هاب مطابقت ندارد.</p>
+</main>
+<script>
+const galleries = {
+liana: {
+title: "گالری لباس مجلسی لیانا",
+photos: [
+"images/LIANA-IMAGE/copilot_image_1798367491127.png",
+"images/LIANA-IMAGE/e2fc1d02-0f01-4ce6-b180-f1bf96d47397%20(2).jpg",
+"images/LIANA-IMAGE/file_000000002ce481f99a85a98f4853937c.png",
+"images/LIANA-IMAGE/file_00000000921881f5aa7637f4c54471e6.png",
+"images/LIANA-IMAGE/file_00000000c80081f69b6eb425ded5b333.png"
+]
+},
+delana: {
+title: "گالری لباس مجلسی دلانا",
+photos: [
+"images/DELANA-IMAGES/IMG_20261007_145622.JPG",
+"images/DELANA-IMAGES/IMG_20261007_145625.JPG",
+"images/DELANA-IMAGES/IMG_20261007_145632.JPG",
+"images/DELANA-IMAGES/IMG_20261007_145641.JPG",
+"images/DELANA-IMAGES/IMG_20261007_145648.JPG"
+]
+},
+avid: {
+title: "گالری لباس مجلسی آوید",
+photos: [
+"images/AVID-IMAGE/IMG_20261017_182637%20(4).jpg",
+"images/AVID-IMAGE/IMG_20261017_182637%20(5).jpg",
+"images/AVID-IMAGE/IMG_20261017_183437.jpg",
+"images/AVID-IMAGE/IMG_20261017_183507.jpg",
+"images/AVID-IMAGE/IMG_20261017_183625.jpg"
+]
+},
+delvin: {
+title: "گالری لباس مجلسی دلوین",
+photos: [
+"images/DELVIN-IMAGE/IMG_20260809_161447.jpg"
+]
+},
+yas: {
+title: "گالری لباس مجلسی یاس",
+photos: [
+"images/YAS-IMAGE/image_1770024237284(1).jpeg",
+"images/YAS-IMAGE/image_1770027710321(1).jpeg",
+"images/YAS-IMAGE/image_1770027710321.jpeg",
+"images/YAS-IMAGE/image_1770028780673.jpeg"
+]
+},
+ava: {
+title: "گالری لباس مجلسی آوا",
+photos: [
+"images/AVA-IMAGES/IMG_20261230_160423.jpg",
+"images/AVA-IMAGES/file_0000000024588243afec7df6a86cbdf5.gif",
+"images/AVA-IMAGES/file_00000000cef08212bbbd83e9bbfe7ff4.png",
+"images/AVA-IMAGES/file_00000000ed5481f4a6dd7bf8e261c56e.png"
+]
+},
+hana: {
+title: "گالری لباس مجلسی هانا",
+photos: [
+"images/HANA-IMAGES/IMG_20261007_184217.jpg",
+"images/HANA-IMAGES/IMG_20261007_184223.jpg",
+"images/HANA-IMAGES/IMG_20261007_184235.jpg",
+"images/HANA-IMAGES/file_00000000694881f5acf082cbdf87f5d6.jpg",
+"images/HANA-IMAGES/file_00000000784c81f5a7de6e3e9dc9b6e3.png",
+"images/HANA-IMAGES/file_00000000a99081f58971a3f788b465a5.png",
+"images/HANA-IMAGES/file_00000000ab7481f5acb58b7dff3beba0.png",
+"images/HANA-IMAGES/file_00000000c9d481f5aabea70fa4bf31d1.png",
+"images/HANA-IMAGES/file_00000000cda881f58b79a0519a16e4bf.jpg"
+]
+},
+tara: {
+title: "گالری لباس مجلسی تارا",
+photos: [
+"images/TARA-IMAGE/IMG_20261017_160209.jpg",
+"images/TARA-IMAGE/IMG_20261017_160215.jpg"
+]
+}
+};
+
+const modelKey = new URLSearchParams(location.search).get("model");
+const gallery = galleries[modelKey];
+const title = document.getElementById("galleryTitle");
+const caption = document.getElementById("galleryCaption");
+const image = document.getElementById("galleryImage");
+const count = document.getElementById("photoCount");
+const prev = document.getElementById("prevButton");
+const next = document.getElementById("nextButton");
+const error = document.getElementById("errorMessage");
+const stage = document.getElementById("photoStage");
+let current = 0;
+
+if (!gallery) {
+  title.textContent = "گالری امیر هلنا";
+  stage.style.display = "none";
+  prev.style.display = "none";
+  next.style.display = "none";
+  count.style.display = "none";
+  error.style.display = "block";
+} else {
+  title.textContent = gallery.title;
+  function showPhoto() {
+    image.src = gallery.photos[current];
+    image.alt = gallery.title;
+    count.textContent = (current + 1) + " / " + gallery.photos.length;
+    caption.textContent = gallery.title;
+    prev.disabled = current === 0;
+    next.disabled = current === gallery.photos.length - 1;
+  }
+  prev.addEventListener("click", function () {
+    if (current > 0) { current--; showPhoto(); }
+  });
+  next.addEventListener("click", function () {
+    if (current < gallery.photos.length - 1) { current++; showPhoto(); }
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "ArrowLeft" && current < gallery.photos.length - 1) { current++; showPhoto(); }
+    if (event.key === "ArrowRight" && current > 0) { current--; showPhoto(); }
+  });
+  let startX = 0;
+  stage.addEventListener("touchstart", function (event) {
+    startX = event.changedTouches[0].screenX;
+  }, {passive:true});
+  stage.addEventListener("touchend", function (event) {
+    const dx = event.changedTouches[0].screenX - startX;
+    if (Math.abs(dx) < 45) return;
+    if (dx < 0 && current < gallery.photos.length - 1) current++;
+    else if (dx > 0 && current > 0) current--;
+    showPhoto();
+  }, {passive:true});
+  image.addEventListener("error", function () {
+    error.style.display = "block";
+    error.textContent = "این عکس بارگذاری نشد. نام فایل یا مسیر آن را در گیت‌هاب بررسی می‌کنیم.";
+  });
+  showPhoto();
+}
+</script>
+</body>
+</html>
